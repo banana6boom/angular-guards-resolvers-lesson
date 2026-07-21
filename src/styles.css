@@ -225,6 +225,13 @@ input:focus {
   border-color: var(--accent);
 }
 
+.form-actions {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
 /* ── Спиннер (анти-паттерн загрузки в ngOnInit) ────────── */
 .spinner {
   width: 3rem;

@@ -8,9 +8,11 @@
     <label for="email">Почта</label>
     <input id="email" type="email" formControlName="email" />
 
-    <button class="btn" type="button" (click)="save()">Сохранить</button>
-    @if (dirty()) {
-      <span class="badge badge-warn">есть несохранённые изменения</span>
-    }
+    <div class="form-actions">
+      <button class="btn" type="button" (click)="save()">Сохранить</button>
+      @if (dirty()) {
+        <span class="badge badge-warn">есть несохранённые изменения</span>
+      }
+    </div>
   </form>
 </div>
