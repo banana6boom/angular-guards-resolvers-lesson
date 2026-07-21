@@ -1,1 +1,336 @@
-/* You can add global styles to this file, and also import other style files */
+/* Дизайн-токены — та же система, что в демо routing и http-client */
+:root {
+  --accent: #6366f1; /* indigo — активная навигация, кнопки, ссылки */
+  --bg-dark: #0f172a; /* slate-900 — фон */
+  --surface: #1e293b; /* slate-800 — карточки/шапка */
+  --text: #e2e8f0;
+  --muted: #94a3b8;
+  --divider: #334155;
+  --warn: #f59e0b;
+  --danger: #ef4444;
+}
+
+/* Проектор: base ≥ 18px, высокий контраст */
+html {
+  font-size: 18px;
+}
+
+body {
+  margin: 0;
+  background: var(--bg-dark);
+  color: var(--text);
+  font-family: system-ui, 'Inter', sans-serif;
+  line-height: 1.5;
+}
+
+code,
+.mono {
+  font-family: ui-monospace, 'Cascadia Code', 'Source Code Pro', monospace;
+}
+
+a {
+  color: var(--accent);
+}
+
+h1 {
+  font-size: 2.2rem;
+  margin: 0 0 1rem;
+}
+
+/* ── Шапка ─────────────────────────────────────────────── */
+.header {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+  padding: 0.9rem 1.5rem;
+  background: var(--surface);
+  border-bottom: 1px solid var(--divider);
+}
+
+.brand {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--text);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.header nav {
+  display: flex;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+}
+
+.header nav a {
+  color: var(--muted);
+  text-decoration: none;
+  padding: 0.45rem 0.9rem;
+  border-radius: 0.5rem;
+  font-weight: 500;
+}
+
+.header nav a:hover {
+  color: var(--text);
+  background: var(--divider);
+}
+
+.header nav a.active {
+  color: #fff;
+  background: var(--accent);
+}
+
+/* ── Auth-контролы: состояние читается с последнего ряда ── */
+.auth {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  margin-left: auto;
+}
+
+.auth-state {
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.auth-state.logged-in {
+  color: #4ade80;
+}
+
+.role-switch {
+  display: inline-flex;
+  border: 1px solid var(--divider);
+  border-radius: 0.5rem;
+  overflow: hidden;
+}
+
+.role-switch button {
+  font: inherit;
+  font-weight: 600;
+  color: var(--muted);
+  background: transparent;
+  border: none;
+  padding: 0.4rem 0.9rem;
+  cursor: pointer;
+}
+
+.role-switch button.active {
+  color: #fff;
+  background: var(--accent);
+}
+
+.btn,
+.btn-auth {
+  font: inherit;
+  font-weight: 600;
+  color: #fff;
+  background: var(--accent);
+  border: none;
+  border-radius: 0.5rem;
+  padding: 0.45rem 1.1rem;
+  cursor: pointer;
+}
+
+.btn:hover,
+.btn-auth:hover {
+  filter: brightness(1.15);
+}
+
+.btn-auth.logged-in {
+  background: var(--danger);
+}
+
+/* ── Страницы ──────────────────────────────────────────── */
+.page {
+  max-width: 60rem;
+  margin: 0 auto;
+  padding: 2rem 1.5rem 4rem;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--divider);
+  border-radius: 0.9rem;
+  padding: 1.5rem;
+  margin-bottom: 1rem;
+}
+
+.card h2 {
+  margin-top: 0;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  gap: 1rem;
+}
+
+a.card {
+  display: block;
+  color: var(--text);
+  text-decoration: none;
+}
+
+a.card:hover {
+  border-color: var(--accent);
+}
+
+/* ── Бейджи ────────────────────────────────────────────── */
+.badge {
+  display: inline-block;
+  font-weight: 700;
+  border-radius: 0.5rem;
+  padding: 0.25rem 0.75rem;
+}
+
+.badge-warn {
+  color: #0f172a;
+  background: var(--warn);
+}
+
+.badge-admin {
+  font-size: 1.6rem;
+  letter-spacing: 0.15em;
+  color: #fff;
+  background: var(--danger);
+  padding: 0.4rem 1.2rem;
+}
+
+/* ── Формы ─────────────────────────────────────────────── */
+label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 0.35rem;
+}
+
+input {
+  font: inherit;
+  color: var(--text);
+  background: var(--bg-dark);
+  border: 1px solid var(--divider);
+  border-radius: 0.5rem;
+  padding: 0.55rem 0.8rem;
+  width: 100%;
+  max-width: 24rem;
+  box-sizing: border-box;
+  margin-bottom: 1rem;
+}
+
+input:focus {
+  outline: 2px solid var(--accent);
+  border-color: var(--accent);
+}
+
+/* ── Спиннер (анти-паттерн загрузки в ngOnInit) ────────── */
+.spinner {
+  width: 3rem;
+  height: 3rem;
+  border: 5px solid var(--divider);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+  margin: 2rem auto;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ── NavProgress: полоса навигации вверху окна ─────────── */
+.nav-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  z-index: 100;
+  background: linear-gradient(90deg, transparent, var(--accent), transparent);
+  background-size: 50% 100%;
+  background-repeat: no-repeat;
+  animation: nav-progress 1s ease-in-out infinite;
+}
+
+@keyframes nav-progress {
+  0% {
+    background-position: -100% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+/* ── Кульминационные страницы: 404 и «Доступ запрещён» ─── */
+.loud {
+  text-align: center;
+  padding-top: 3rem;
+}
+
+.loud h1 {
+  font-size: clamp(3rem, 9vw, 5.5rem);
+  margin-bottom: 0.5rem;
+}
+
+.loud p {
+  font-size: 1.3rem;
+  color: var(--muted);
+  margin-bottom: 2rem;
+}
+
+/* ── Список пользователей ──────────────────────────────── */
+.user-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 0.75rem;
+}
+
+.user-list a {
+  display: block;
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--text);
+  text-decoration: none;
+  background: var(--surface);
+  border: 1px solid var(--divider);
+  border-radius: 0.75rem;
+  padding: 0.9rem 1.25rem;
+}
+
+.user-list a:hover {
+  border-color: var(--accent);
+}
+
+/* ── Табы на странице пользователя ─────────────────────── */
+.tabs {
+  display: flex;
+  gap: 0.5rem;
+  margin: 1rem 0;
+}
+
+.tabs a {
+  text-decoration: none;
+  font-weight: 600;
+  color: var(--muted);
+  padding: 0.4rem 1rem;
+  border-radius: 0.5rem;
+  border: 1px solid var(--divider);
+}
+
+.tabs a.active {
+  color: #fff;
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.pager {
+  display: flex;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
