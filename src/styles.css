@@ -200,6 +200,14 @@ a.card:hover {
   padding: 0.4rem 1.2rem;
 }
 
+.badge-manager {
+  font-size: 1.6rem;
+  letter-spacing: 0.15em;
+  color: #0f172a;
+  background: var(--warn);
+  padding: 0.4rem 1.2rem;
+}
+
 /* ── Формы ─────────────────────────────────────────────── */
 label {
   display: block;

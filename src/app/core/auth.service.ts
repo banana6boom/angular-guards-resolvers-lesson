@@ -2,12 +2,14 @@ import { Injectable, signal } from '@angular/core';
 import { toObservable } from '@angular/core/rxjs-interop';
 import { Observable } from 'rxjs';
 
+export type Role = 'Admin' | 'Manager' | 'User';
+
 @Injectable({ providedIn: 'root' })
 export class AuthService {
   private readonly authenticated = signal(false);
   private readonly authenticated$ = toObservable(this.authenticated);
 
-  readonly role = signal<'Admin' | 'User'>('User');
+  readonly role = signal<Role>('User');
 
   isLoggedIn(): boolean {
     return this.authenticated();
@@ -17,7 +19,7 @@ export class AuthService {
     return this.authenticated$;
   }
 
-  getRole(): 'Admin' | 'User' {
+  getRole(): Role {
     return this.role();
   }
 

@@ -20,6 +20,9 @@
     </span>
     <span class="role-switch">
       <button [class.active]="auth.role() === 'User'" (click)="auth.role.set('User')">User</button>
+      <button [class.active]="auth.role() === 'Manager'" (click)="auth.role.set('Manager')">
+        Manager
+      </button>
       <button [class.active]="auth.role() === 'Admin'" (click)="auth.role.set('Admin')">
         Admin
       </button>
