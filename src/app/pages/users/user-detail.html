@@ -1,0 +1,20 @@
+@if (loading()) {
+  <div class="spinner"></div>
+} @else if (user(); as u) {
+  <h1>👤 {{ u.name }}</h1>
+
+  <nav class="tabs">
+    <a [routerLink]="[]" [queryParams]="{ tab: 'posts' }" [class.active]="tab() === 'posts'">
+      Посты
+    </a>
+    <a [routerLink]="[]" [queryParams]="{ tab: 'photos' }" [class.active]="tab() === 'photos'">
+      Фото
+    </a>
+  </nav>
+
+  <div class="card">
+    <p>
+      Активный таб: <strong>{{ tab() }}</strong>
+    </p>
+  </div>
+}

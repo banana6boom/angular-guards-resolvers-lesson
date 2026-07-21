@@ -1,0 +1,13 @@
+<h1>👥 Пользователи</h1>
+
+@if (loading()) {
+  <div class="spinner"></div>
+} @else {
+  <ul class="user-list">
+    @for (user of users(); track user.id) {
+      <li>
+        <a [routerLink]="['/users', user.id]">{{ user.name }}</a>
+      </li>
+    }
+  </ul>
+}

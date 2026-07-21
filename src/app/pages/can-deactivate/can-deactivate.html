@@ -1,0 +1,16 @@
+<h1>📝 Форма</h1>
+
+<div class="card">
+  <form [formGroup]="form">
+    <label for="name">Имя</label>
+    <input id="name" type="text" formControlName="name" />
+
+    <label for="email">Почта</label>
+    <input id="email" type="email" formControlName="email" />
+
+    <button class="btn" type="button" (click)="save()">Сохранить</button>
+    @if (dirty()) {
+      <span class="badge badge-warn">есть несохранённые изменения</span>
+    }
+  </form>
+</div>
