@@ -1,27 +1,51 @@
 import { Routes } from '@angular/router';
-import { CanActivateChildComponent } from './pages/can-activate/can-activate-child';
-import { CanActivateComponent } from './pages/can-activate/can-activate';
-import { CanDeactivateComponent } from './pages/can-deactivate/can-deactivate';
-import { HomeComponent } from './pages/home/home';
-import { NotAllowedComponent } from './pages/not-allowed/not-allowed';
-import { NotFoundComponent } from './pages/not-found/not-found';
-import { ResolveComponent } from './pages/resolve/resolve';
-import { UserComponent } from './pages/users/user-detail';
 
 export const appRoutes: Routes = [
   { path: '', redirectTo: '/home', pathMatch: 'full' },
-  { path: 'home', component: HomeComponent, title: 'Главная' },
+  {
+    path: 'home',
+    loadComponent: () => import('./pages/home/home').then((m) => m.HomeComponent),
+    title: 'Главная',
+  },
   {
     path: 'can-activate',
-    component: CanActivateComponent,
+    loadComponent: () =>
+      import('./pages/can-activate/can-activate').then((m) => m.CanActivateComponent),
     title: 'Секретный раздел',
     children: [
-      { path: 'can-activate-child', component: CanActivateChildComponent },
+      {
+        path: 'can-activate-child',
+        loadComponent: () =>
+          import('./pages/can-activate/can-activate-child').then(
+            (m) => m.CanActivateChildComponent,
+          ),
+      },
     ],
   },
-  { path: 'can-deactivate', component: CanDeactivateComponent, title: 'Форма' },
-  { path: 'resolve', component: ResolveComponent, title: 'Пользователи' },
-  { path: 'users/:id', component: UserComponent, title: 'Пользователь' },
-  { path: 'not-allowed', component: NotAllowedComponent, title: 'Доступ запрещён' },
-  { path: '**', component: NotFoundComponent, title: '404' },
+  {
+    path: 'can-deactivate',
+    loadComponent: () =>
+      import('./pages/can-deactivate/can-deactivate').then((m) => m.CanDeactivateComponent),
+    title: 'Форма',
+  },
+  {
+    path: 'resolve',
+    loadComponent: () => import('./pages/resolve/resolve').then((m) => m.ResolveComponent),
+    title: 'Пользователи',
+  },
+  {
+    path: 'users/:id',
+    loadComponent: () => import('./pages/users/user-detail').then((m) => m.UserComponent),
+    title: 'Пользователь',
+  },
+  {
+    path: 'not-allowed',
+    loadComponent: () => import('./pages/not-allowed/not-allowed').then((m) => m.NotAllowedComponent),
+    title: 'Доступ запрещён',
+  },
+  {
+    path: '**',
+    loadComponent: () => import('./pages/not-found/not-found').then((m) => m.NotFoundComponent),
+    title: '404',
+  },
 ];
