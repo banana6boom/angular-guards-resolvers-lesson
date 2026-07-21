@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, HostListener, inject } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { NonNullableFormBuilder, ReactiveFormsModule } from '@angular/forms';
 import { map, Observable, of } from 'rxjs';
@@ -28,5 +28,13 @@ export class CanDeactivateComponent {
 
   confirm(): Observable<boolean> {
     return of(window.confirm('Уйти без сохранения?'));
+  }
+
+  // canDeactivate не ловит закрытие вкладки и перезагрузку — для этого нужен beforeunload
+  @HostListener('window:beforeunload', ['$event'])
+  onBeforeUnload(event: BeforeUnloadEvent): void {
+    if (!this.isAllowedToLeave()) {
+      event.preventDefault();
+    }
   }
 }
