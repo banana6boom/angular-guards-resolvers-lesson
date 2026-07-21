@@ -1,4 +1,5 @@
 import { Routes } from '@angular/router';
+import { canActivateChild } from './core/can-activate-child.guard';
 import { canActivateAuth, canActivateLog } from './core/can-activate.guard';
 
 export const appRoutes: Routes = [
@@ -14,6 +15,7 @@ export const appRoutes: Routes = [
       import('./pages/can-activate/can-activate').then((m) => m.CanActivateComponent),
     title: 'Секретный раздел',
     canActivate: [canActivateAuth, canActivateLog],
+    canActivateChild: [canActivateChild],
     children: [
       {
         path: 'can-activate-child',
