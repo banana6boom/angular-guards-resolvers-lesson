@@ -3,6 +3,7 @@ import { canActivateChild } from './core/can-activate-child.guard';
 import { canActivateAuth, canActivateLog } from './core/can-activate.guard';
 import { canDeactivate } from './core/can-deactivate.guard';
 import { canMatchRole } from './core/can-match.guard';
+import { userResolve } from './core/user.resolve';
 
 export const appRoutes: Routes = [
   { path: '', redirectTo: '/home', pathMatch: 'full' },
@@ -39,6 +40,7 @@ export const appRoutes: Routes = [
     path: 'resolve',
     loadComponent: () => import('./pages/resolve/resolve').then((m) => m.ResolveComponent),
     title: 'Пользователи',
+    resolve: { users: userResolve },
   },
   // три маршрута с одним path: canMatch выбирает первый подходящий, дефолт — последним
   {

@@ -1,25 +1,20 @@
-import { ChangeDetectionStrategy, Component, inject, OnInit, signal } from '@angular/core';
-import { RouterLink } from '@angular/router';
-import { User, UserService } from '../../core/user.service';
+import { AsyncPipe } from '@angular/common';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { ActivatedRoute, RouterLink } from '@angular/router';
+import { map } from 'rxjs';
+import { User } from '../../core/user.service';
 
 @Component({
   selector: 'app-resolve',
-  imports: [RouterLink],
+  imports: [RouterLink, AsyncPipe],
   templateUrl: './resolve.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class ResolveComponent implements OnInit {
-  private readonly userService = inject(UserService);
+export class ResolveComponent {
+  private readonly route = inject(ActivatedRoute);
 
-  readonly loading = signal(true);
-  readonly users = signal<User[]>([]);
-
-  // Загрузка в ngOnInit: страница появляется пустой, со спиннером.
-  // Именно эту проблему решит resolve.
-  ngOnInit(): void {
-    this.userService.getUsers().subscribe((users) => {
-      this.users.set(users);
-      this.loading.set(false);
-    });
-  }
+  // Поток: data — Observable, переживает перезапуск резолвера
+  readonly users$ = this.route.data.pipe(
+    map((data) => data['users'] as User[]),
+  );
 }
