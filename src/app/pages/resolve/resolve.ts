@@ -2,7 +2,7 @@ import { AsyncPipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { map } from 'rxjs';
-import { User } from '../../core/user.service';
+import { Stats, User } from '../../core/user.service';
 
 @Component({
   selector: 'app-resolve',
@@ -13,8 +13,12 @@ import { User } from '../../core/user.service';
 export class ResolveComponent {
   private readonly route = inject(ActivatedRoute);
 
-  // Поток: data — Observable, переживает перезапуск резолвера
+  // Способ 1 — поток: route.data — Observable, переживает перезапуск резолвера
   readonly users$ = this.route.data.pipe(
     map((data) => data['users'] as User[]),
   );
+
+  // Способ 2 — snapshot: разовое чтение; безопасно здесь — маршрут без
+  // параметров, компонент не переиспользуется и данные не обновятся «под ногами»
+  readonly stats = this.route.snapshot.data['stats'] as Stats;
 }

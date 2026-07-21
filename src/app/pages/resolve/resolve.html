@@ -1,5 +1,8 @@
 <h1>👥 Пользователи</h1>
 
+<!-- без @if: резолвер гарантирует данные до активации маршрута -->
+<p class="muted">Всего: {{ stats.total }}, активных: {{ stats.active }}</p>
+
 <ul class="user-list">
   @for (user of users$ | async; track user.id) {
     <li>
