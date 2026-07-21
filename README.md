@@ -17,6 +17,10 @@ pnpm start        # http://localhost:4200
 
 Node — из `.nvmrc` (v24), пакетный менеджер — pnpm.
 
+Все маршруты — lazy (`loadComponent`). В коде guards/resolvers веток стоят цветные
+логи `demoLog(...)` (`src/app/core/demo-log.ts`): бейдж с именем guard'а/резолвера
+в консоли, свой цвет на каждый тип — работа механики видна на проекторе.
+
 ## Карта веток
 
 | Ветка | Что добавляет | Режим |
@@ -25,9 +29,9 @@ Node — из `.nvmrc` (v24), пакетный менеджер — pnpm.
 | `live-1-done` | `canActivateAuth` + `canActivateLog`, регистрация на `can-activate` | набор кода |
 | `live-2-done` | `canActivateChild`, регистрация на родителе | набор кода |
 | `live-3-done` | методы формы + `canDeactivate` (+ бонус-коммит `beforeunload`) | набор кода |
-| `live-4-done` | `canMatch`, два маршрута `dashboard`, пункт в nav | **показ по ветке** |
+| `live-4-done` | фабрика `canMatchRole`, три маршрута `dashboard` по ролям, пункт в nav | **показ по ветке** |
 | `live-5-done` | `userResolve` + `statsResolve`, переход на `route.data`, коммит с `catchError → RedirectCommand`, бонус `withNavigationErrorHandler` | набор кода, шаги-коммиты |
-| `live-6-done` | `userDetailResolve`, `UserComponent` на `route.data`, `runGuardsAndResolvers` | **показ по коммитам** |
+| `live-6-done` | `userDetailResolve`, `UserComponent` на `route.data`, `runGuardsAndResolvers`, input binding (`withComponentInputBinding`) | **показ по коммитам** |
 
 ## Runbook
 
@@ -137,12 +141,17 @@ git checkout live-4-done
 git diff live-3-done..live-4-done   # дельта = весь сценарий
 ```
 
-1. Показать guard `can-match.guard.ts` (слайд 38): `getRole() === 'Admin'`.
-2. Показать **два маршрута с одинаковым path** `dashboard`: первый — с `canMatch`
-   и `loadComponent` (админ-версия), второй — обычный (пользовательская).
-3. Admin → `/dashboard` = админ-версия; переключить на User, повторить —
-   пользовательская, **ошибок нет** (canMatch не блокирует, а «снимает» маршрут).
-4. Вкладка Network: у роли User chunk админ-дашборда даже не загружается.
+1. Показать фабрику `canMatchRole` в `can-match.guard.ts` (слайд 38):
+   принимает роль, возвращает `CanMatchFn` со сравнением `getRole() === role`.
+2. Показать **три маршрута с одинаковым path** `dashboard`: первый — с
+   `canMatchRole('Admin')` (админ-версия), второй — с `canMatchRole('Manager')`
+   (менеджерская), третий — без guard'а (дефолт для остальных).
+   **Порядок важен**: дефолт обязан быть последним.
+3. Admin → `/dashboard` = админ-версия; переключить на Manager — менеджерская;
+   на User — дефолтная, **ошибок нет** (canMatch не блокирует, а «снимает» маршрут).
+4. Вкладка Network: у роли User chunks админ- и менеджер-дашбордов даже не
+   загружаются.
+5. Переиспользование: одна фабрика — сколько угодно ролей и маршрутов.
 
 ### LIVE 5 — resolve (слайд 48)
 
@@ -161,7 +170,8 @@ git diff live-3-done..live-4-done   # дельта = весь сценарий
    ```
 
 2. Зарегистрировать (слайд 46): `resolve: { users: userResolve }`.
-3. Перевести `ResolveComponent` на поток (слайд 47, первый способ):
+3. Перевести `ResolveComponent` на поток (слайд 47, способ 1 из трёх —
+   `route.data` как Observable):
 
    ```ts
    users$ = this.route.data.pipe(
@@ -173,6 +183,10 @@ git diff live-3-done..live-4-done   # дельта = весь сценарий
 4. 💬 Предсказание в чат перед кликом: «когда появится страница?» —
    полоса навигации бежит ~1,5 с, страница появляется **сразу с данными**.
 5. Второй resolve `statsResolve` → в Network два параллельных запроса.
+   Забрать его через **snapshot** (способ 2): `route.snapshot.data['stats']` —
+   разовое чтение; здесь безопасно: маршрут без параметров, компонент не
+   переиспользуется. Бонус-акцент: `@if` не нужен — резолвер гарантирует
+   данные до активации.
 6. Отдельный шаг: сломать `usersUrl` в UserService → клик есть, перехода нет,
    в консоли `NavigationError` (молчаливая отмена). Добавить в резолвер:
 
@@ -203,6 +217,14 @@ git diff HEAD~1                       # последний шаг отдельн
    таб обновился, **время старое**: по умолчанию резолвер не перезапускается.
 4. Коммит 2 (или набрать вживую одну строку):
    `runGuardsAndResolvers: 'paramsOrQueryParamsChange'` — теперь обновляется и время.
+5. Коммит 3: **input binding** (способ 3): `withComponentInputBinding()` в
+   `provideRouter` + `readonly user = input.required<User>()` — роутер сам
+   кладёт resolve-данные в input по имени ключа. При `runGuardsAndResolvers`
+   input тоже обновляется — ничего дополнительно делать не нужно.
+6. Ошибка резолвера без порчи кода: ссылка «💥 Несуществующий пользователь»
+   на странице «Пользователи» (`/users/99`) — `getUser` бросает ошибку,
+   `catchError` → `RedirectCommand` → 404. То же самое даёт пейджер за границами
+   списка (`users/0`, `users/4`).
 
 ## Фолбэк и сброс
 
