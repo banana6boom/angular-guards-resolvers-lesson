@@ -4,6 +4,7 @@ import {
   provideRouter,
   RedirectCommand,
   Router,
+  withComponentInputBinding,
   withNavigationErrorHandler,
 } from '@angular/router';
 
@@ -15,6 +16,8 @@ export const appConfig: ApplicationConfig = {
     // Централизованная альтернатива catchError в каждом резолвере
     provideRouter(
       appRoutes,
+      // роутер кладёт params/queryParams/resolve-данные в одноимённые input'ы
+      withComponentInputBinding(),
       withNavigationErrorHandler(() => new RedirectCommand(inject(Router).parseUrl('/not-found'))),
     ),
     provideHttpClient(),

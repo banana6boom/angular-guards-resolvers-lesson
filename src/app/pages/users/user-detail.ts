@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject, input } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { map } from 'rxjs';
@@ -13,8 +13,9 @@ import { User } from '../../core/user.service';
 export class UserComponent {
   private readonly route = inject(ActivatedRoute);
 
-  // Поток: data — Observable, переживает перезапуск резолвера
-  readonly user = toSignal(this.route.data.pipe(map((data) => data['user'] as User)));
+  // Способ 3 — input binding: роутер сам кладёт resolve-данные в input
+  // по имени ключа ('user'); при runGuardsAndResolvers input тоже обновляется
+  readonly user = input.required<User>();
 
   // Индикатор перезапуска резолвера: время обновляется только при новом data
   readonly dataLoadedAt = toSignal(
