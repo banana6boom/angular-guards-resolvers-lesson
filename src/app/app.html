@@ -1,1 +1,37 @@
-<router-outlet />
+<app-nav-progress />
+
+<header class="header">
+  <a class="brand" routerLink="/home">🛡️ Guards &amp; Resolvers Demo</a>
+
+  <nav>
+    <a routerLink="/home" routerLinkActive="active">Главная</a>
+    <a routerLink="/can-activate" routerLinkActive="active">Секретный раздел</a>
+    <a routerLink="/can-deactivate" routerLinkActive="active">Форма</a>
+    <a routerLink="/resolve" routerLinkActive="active">Пользователи</a>
+  </nav>
+
+  <div class="auth">
+    <span class="auth-state" [class.logged-in]="auth.isLoggedIn()">
+      @if (auth.isLoggedIn()) {
+        Вы вошли как {{ auth.role() }}
+      } @else {
+        Вы не вошли
+      }
+    </span>
+    <span class="role-switch">
+      <button [class.active]="auth.role() === 'User'" (click)="auth.role.set('User')">User</button>
+      <button [class.active]="auth.role() === 'Admin'" (click)="auth.role.set('Admin')">
+        Admin
+      </button>
+    </span>
+    @if (auth.isLoggedIn()) {
+      <button class="btn-auth logged-in" (click)="auth.logout()">Выйти</button>
+    } @else {
+      <button class="btn-auth" (click)="auth.login()">Войти</button>
+    }
+  </div>
+</header>
+
+<main class="page">
+  <router-outlet />
+</main>
