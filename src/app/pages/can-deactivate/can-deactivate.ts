@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { NonNullableFormBuilder, ReactiveFormsModule } from '@angular/forms';
-import { map } from 'rxjs';
+import { map, Observable, of } from 'rxjs';
 
 @Component({
   selector: 'app-can-deactivate',
@@ -20,5 +20,13 @@ export class CanDeactivateComponent {
 
   save(): void {
     this.form.markAsPristine();
+  }
+
+  isAllowedToLeave(): boolean {
+    return !this.form.dirty;
+  }
+
+  confirm(): Observable<boolean> {
+    return of(window.confirm('Уйти без сохранения?'));
   }
 }

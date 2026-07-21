@@ -1,6 +1,7 @@
 import { Routes } from '@angular/router';
 import { canActivateChild } from './core/can-activate-child.guard';
 import { canActivateAuth, canActivateLog } from './core/can-activate.guard';
+import { canDeactivate } from './core/can-deactivate.guard';
 
 export const appRoutes: Routes = [
   { path: '', redirectTo: '/home', pathMatch: 'full' },
@@ -31,6 +32,7 @@ export const appRoutes: Routes = [
     loadComponent: () =>
       import('./pages/can-deactivate/can-deactivate').then((m) => m.CanDeactivateComponent),
     title: 'Форма',
+    canDeactivate: [canDeactivate],
   },
   {
     path: 'resolve',
