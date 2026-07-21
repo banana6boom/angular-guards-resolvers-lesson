@@ -70,6 +70,7 @@ export const appRoutes: Routes = [
     loadComponent: () => import('./pages/users/user-detail').then((m) => m.UserComponent),
     title: 'Пользователь',
     resolve: { user: userDetailResolve },
+    runGuardsAndResolvers: 'paramsOrQueryParamsChange',
   },
   {
     path: 'not-allowed',
