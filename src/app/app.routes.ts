@@ -4,6 +4,7 @@ import { canActivateAuth, canActivateLog } from './core/can-activate.guard';
 import { canDeactivate } from './core/can-deactivate.guard';
 import { canMatchRole } from './core/can-match.guard';
 import { statsResolve } from './core/stats.resolve';
+import { userDetailResolve } from './core/user-detail.resolve';
 import { userResolve } from './core/user.resolve';
 
 export const appRoutes: Routes = [
@@ -68,6 +69,7 @@ export const appRoutes: Routes = [
     path: 'users/:id',
     loadComponent: () => import('./pages/users/user-detail').then((m) => m.UserComponent),
     title: 'Пользователь',
+    resolve: { user: userDetailResolve },
   },
   {
     path: 'not-allowed',

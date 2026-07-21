@@ -1,6 +1,4 @@
-@if (loading()) {
-  <div class="spinner"></div>
-} @else if (user(); as u) {
+@if (user(); as u) {
   <h1>👤 {{ u.name }}</h1>
 
   <nav class="tabs">
@@ -16,5 +14,11 @@
     <p>
       Активный таб: <strong>{{ tab() }}</strong>
     </p>
+    <p class="muted">данные загружены в {{ dataLoadedAt() }}</p>
+  </div>
+
+  <div class="pager">
+    <a [routerLink]="['/users', u.id - 1]">← предыдущий</a>
+    <a [routerLink]="['/users', u.id + 1]">следующий →</a>
   </div>
 }
