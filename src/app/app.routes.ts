@@ -2,6 +2,7 @@ import { Routes } from '@angular/router';
 import { canActivateChild } from './core/can-activate-child.guard';
 import { canActivateAuth, canActivateLog } from './core/can-activate.guard';
 import { canDeactivate } from './core/can-deactivate.guard';
+import { canMatchRole } from './core/can-match.guard';
 
 export const appRoutes: Routes = [
   { path: '', redirectTo: '/home', pathMatch: 'full' },
@@ -38,6 +39,27 @@ export const appRoutes: Routes = [
     path: 'resolve',
     loadComponent: () => import('./pages/resolve/resolve').then((m) => m.ResolveComponent),
     title: 'Пользователи',
+  },
+  // три маршрута с одним path: canMatch выбирает первый подходящий, дефолт — последним
+  {
+    path: 'dashboard',
+    canMatch: [canMatchRole('Admin')],
+    loadComponent: () =>
+      import('./pages/dashboard/admin-dashboard').then((m) => m.AdminDashboardComponent),
+    title: 'Dashboard (админ)',
+  },
+  {
+    path: 'dashboard',
+    canMatch: [canMatchRole('Manager')],
+    loadComponent: () =>
+      import('./pages/dashboard/manager-dashboard').then((m) => m.ManagerDashboardComponent),
+    title: 'Dashboard (менеджер)',
+  },
+  {
+    path: 'dashboard',
+    loadComponent: () =>
+      import('./pages/dashboard/user-dashboard').then((m) => m.UserDashboardComponent),
+    title: 'Dashboard',
   },
   {
     path: 'users/:id',
